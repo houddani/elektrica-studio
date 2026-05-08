@@ -522,7 +522,7 @@
   }
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5px;
     margin-top: 3.5rem;
     border: 1px solid rgba(201,169,110,0.1);
@@ -878,6 +878,7 @@
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding: 7rem 6% 4rem; }
     .hero::after { display: none; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
     .ig-card-wrap { order: -1; }
     .ig-card { max-width: 100%; }
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -1130,9 +1131,7 @@
     </div>
   </div>
 
-  <p class="gallery-note">
-    ✦ Subí tus fotos al HTML y reemplazá los placeholders — o pedime que lo haga por vos
-  </p>
+  
 
   <div style="text-align:center; margin-top: 2.5rem;">
     <a href="https://www.instagram.com/elektrica.handpoke/" target="_blank" class="btn-secondary" style="display:inline-block;">
@@ -1205,6 +1204,18 @@
         </a>
       </div>
     </div>
+
+    <div style="grid-column: 1 / -1; margin-bottom: 2rem;">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.511497080032!2d-65.78682062548398!3d-28.464138759804694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942429253e876d85%3A0x236b56b6ab495a2!2sElektrica%20Studio!5e0!3m2!1ses!2sar!4v1778203054432!5m2!1ses!2sar"
+    width="100%" 
+    height="320" 
+    style="border:0; border-radius:12px; filter: grayscale(20%) contrast(1.05); display:block;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
 
     <div class="contact-form reveal">
       <div class="section-label" style="margin-bottom:1.5rem;">Consultá tu turno</div>
