@@ -24,9 +24,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
-
   body {
     background: var(--ink);
     color: var(--white);
@@ -40,7 +38,6 @@
   ::-webkit-scrollbar-track { background: var(--ink); }
   ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, var(--gold), var(--blush)); }
 
-  /* Psychedelic ambient glow */
   body::before {
     content: '';
     position: fixed;
@@ -86,13 +83,15 @@
   nav.scrolled {
     background: rgba(14, 11, 15, 0.85);
     backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    border-bottom: 1px solid rgba(181,123,238,0.15);
   }
-  .nav-logo { text-decoration: none;
+  .nav-logo {
+    text-decoration: none;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-size: 1.3rem;
     color: var(--gold-light);
+    letter-spacing: 0.05em;
   }
   .nav-links {
     display: flex;
@@ -142,7 +141,6 @@
       radial-gradient(ellipse 30% 30% at 85% 15%, rgba(155,127,212,0.07) 0%, transparent 50%);
     pointer-events: none;
   }
-  /* Decorative line element */
   .hero::after {
     content: '';
     position: absolute;
@@ -150,10 +148,9 @@
     top: 15%;
     bottom: 15%;
     width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.2) 30%, rgba(201,169,110,0.2) 70%, transparent);
+    background: linear-gradient(to bottom, transparent, rgba(181,123,238,0.2) 30%, rgba(181,123,238,0.2) 70%, transparent);
     pointer-events: none;
   }
-
   .hero-text { position: relative; z-index: 2; }
   .hero-eyebrow {
     font-size: 0.7rem;
@@ -178,10 +175,7 @@
     font-weight: 400;
     margin-bottom: 1.5rem;
   }
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
+  .hero-title em { font-style: italic; color: var(--gold); }
   .hero-subtitle {
     font-size: 0.95rem;
     color: rgba(250,248,246,0.6);
@@ -205,6 +199,7 @@
     font-weight: 500;
     transition: all 0.3s;
     border: none;
+    display: inline-block;
   }
   .btn-primary:hover {
     background: linear-gradient(135deg, var(--blush), var(--gold));
@@ -221,6 +216,7 @@
     text-transform: uppercase;
     border: 1px solid rgba(250,248,246,0.2);
     transition: all 0.3s;
+    display: inline-block;
   }
   .btn-secondary:hover {
     border-color: rgba(250,248,246,0.5);
@@ -234,7 +230,6 @@
     align-items: center;
     gap: 0.5rem;
   }
-  .hero-location svg { opacity: 0.5; }
 
   /* IG CARD */
   .ig-card-wrap {
@@ -245,7 +240,7 @@
   }
   .ig-card {
     background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(201,169,110,0.2);
+    border: 1px solid rgba(181,123,238,0.25);
     border-radius: 20px;
     padding: 2rem;
     width: 100%;
@@ -291,16 +286,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.6rem;
-    color: var(--gold);
   }
-  .ig-avatar-inner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .ig-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
   .ig-profile-info { flex: 1; min-width: 0; }
   .ig-name {
     font-size: 0.95rem;
@@ -311,8 +298,7 @@
     margin-bottom: 0.2rem;
   }
   .ig-verified {
-    width: 16px;
-    height: 16px;
+    width: 16px; height: 16px;
     background: linear-gradient(135deg, #3b82f6, #1d4ed8);
     border-radius: 50%;
     display: inline-flex;
@@ -328,8 +314,12 @@
     text-decoration: none;
   }
   .ig-handle:hover { color: var(--gold); }
-  .ig-category { color: var(--blush-light); }
-
+  .ig-category {
+    font-size: 0.7rem;
+    color: var(--blush-light);
+    margin-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
   .ig-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -339,11 +329,7 @@
     margin-bottom: 1.2rem;
     text-align: center;
   }
-  .ig-stat-num {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--white);
-  }
+  .ig-stat-num { font-size: 1.1rem; font-weight: 500; color: var(--white); }
   .ig-stat-label {
     font-size: 0.65rem;
     color: rgba(250,248,246,0.4);
@@ -351,7 +337,6 @@
     text-transform: uppercase;
     margin-top: 0.15rem;
   }
-
   .ig-bio {
     font-size: 0.82rem;
     color: rgba(250,248,246,0.75);
@@ -359,7 +344,6 @@
     margin-bottom: 1.2rem;
   }
   .ig-bio strong { color: var(--white); }
-
   .ig-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -387,8 +371,6 @@
     border: 1px solid rgba(255,255,255,0.1);
   }
   .ig-btn-follow:hover { background: rgba(255,255,255,0.12); }
-
-  /* Mini grid */
   .ig-minigrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -398,28 +380,16 @@
   }
   .ig-minigrid-cell {
     aspect-ratio: 1;
-    background: rgba(255,255,255,0.04);
     overflow: hidden;
     position: relative;
   }
   .ig-minigrid-cell img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: 100%; height: 100%; object-fit: cover;
     transition: transform 0.4s;
   }
   .ig-minigrid-cell:hover img { transform: scale(1.08); }
-  .ig-minigrid-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(212,165,160,0.06));
-  }
-  .ig-minigrid-placeholder svg { opacity: 0.2; }
 
-  /* SOBRE MÍ */
+  /* SECTIONS */
   .section {
     padding: 7rem 8%;
     position: relative;
@@ -472,7 +442,7 @@
   }
   .badge {
     padding: 0.4rem 1rem;
-    border: 1px solid rgba(201,169,110,0.3);
+    border: 1px solid rgba(181,123,238,0.3);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     color: var(--gold);
@@ -493,21 +463,14 @@
     aspect-ratio: 3/4;
     position: relative;
   }
-  .about-photo:first-child {
-    grid-row: span 2;
-    aspect-ratio: auto;
-  }
+  .about-photo:first-child { grid-row: span 2; aspect-ratio: auto; }
   .about-photo img { width: 100%; height: 100%; object-fit: cover; }
   .photo-placeholder {
-    width: 100%;
-    height: 100%;
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    width: 100%; height: 100%; min-height: 200px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
     gap: 0.75rem;
-    background: linear-gradient(135deg, rgba(201,169,110,0.05), rgba(212,165,160,0.04));
+    background: linear-gradient(135deg, rgba(181,123,238,0.05), rgba(232,96,154,0.04));
   }
   .photo-placeholder span {
     font-size: 0.7rem;
@@ -517,15 +480,13 @@
   }
 
   /* SERVICIOS */
-  .services-section {
-    background: var(--ink-soft);
-  }
+  .services-section { background: var(--ink-soft); }
   .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5px;
     margin-top: 3.5rem;
-    border: 1px solid rgba(201,169,110,0.1);
+    border: 1px solid rgba(181,123,238,0.1);
   }
   .service-card {
     background: var(--ink);
@@ -534,7 +495,7 @@
     overflow: hidden;
     transition: background 0.3s;
   }
-  .service-card:hover { background: rgba(201,169,110,0.04); }
+  .service-card:hover { background: rgba(181,123,238,0.04); }
   .service-card::before {
     content: '';
     position: absolute;
@@ -545,11 +506,7 @@
     transition: transform 0.4s;
   }
   .service-card:hover::before { transform: scaleX(1); }
-  .service-icon {
-    font-size: 1.8rem;
-    margin-bottom: 1.2rem;
-    display: block;
-  }
+  .service-icon { font-size: 1.8rem; margin-bottom: 1.2rem; display: block; }
   .service-name {
     font-family: 'Playfair Display', serif;
     font-size: 1.2rem;
@@ -574,10 +531,7 @@
   }
 
   /* GALERÍA */
-  .gallery-intro {
-    max-width: 500px;
-    margin-bottom: 3.5rem;
-  }
+  .gallery-intro { max-width: 500px; margin-bottom: 3.5rem; }
   .gallery-intro p {
     color: rgba(250,248,246,0.55);
     font-size: 0.93rem;
@@ -605,8 +559,7 @@
   }
   .g-item:hover img { transform: scale(1.05); }
   .g-overlay {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: linear-gradient(to top, rgba(14,11,15,0.6) 0%, transparent 50%);
     opacity: 0;
     transition: opacity 0.4s;
@@ -623,11 +576,9 @@
   }
   .gallery-placeholder {
     width: 100%; height: 100%;
-    background: linear-gradient(135deg, rgba(201,169,110,0.06), rgba(212,165,160,0.04));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: linear-gradient(135deg, rgba(181,123,238,0.06), rgba(232,96,154,0.04));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
     gap: 0.5rem;
     border: 1px solid rgba(255,255,255,0.04);
   }
@@ -637,20 +588,13 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .gallery-note {
-    margin-top: 2rem;
-    font-size: 0.78rem;
-    color: rgba(250,248,246,0.3);
-    text-align: center;
-    font-style: italic;
-  }
 
   /* STATS */
   .stats-section {
     background: var(--ink-soft);
     padding: 5rem 8%;
-    border-top: 1px solid rgba(201,169,110,0.1);
-    border-bottom: 1px solid rgba(201,169,110,0.1);
+    border-top: 1px solid rgba(181,123,238,0.1);
+    border-bottom: 1px solid rgba(181,123,238,0.1);
   }
   .stats-grid {
     display: grid;
@@ -664,7 +608,7 @@
     position: absolute;
     right: 0; top: 20%; bottom: 20%;
     width: 1px;
-    background: rgba(201,169,110,0.15);
+    background: rgba(181,123,238,0.15);
   }
   .stat-item:last-child::after { display: none; }
   .stat-num {
@@ -674,10 +618,6 @@
     color: var(--gold);
     line-height: 1;
     font-style: italic;
-  }
-  .stat-unit {
-    font-size: 1.2rem;
-    color: var(--gold-light);
   }
   .stat-label {
     font-size: 0.72rem;
@@ -691,9 +631,74 @@
   .contact-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 5rem;
+    gap: 3rem;
     align-items: start;
   }
+  .contact-map-full {
+    grid-column: 1 / -1;
+    margin-top: 3rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .contact-map-full iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 12px;
+    filter: grayscale(20%) contrast(1.05);
+    display: block;
+  }
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(181,123,238,0.15);
+    border-radius: 12px;
+    padding: 2.5rem;
+    width: 100%;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,248,246,0.4);
+    margin-bottom: 0.5rem;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+    outline: none;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(181,123,238,0.4);
+  }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-select option { background: var(--ink); }
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--blush));
+    color: #0a080f;
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(181,123,238,0.3); }
   .contact-info h2 {
     font-family: 'Playfair Display', serif;
     font-size: clamp(2rem, 3vw, 2.8rem);
@@ -720,7 +725,7 @@
   .contact-item a:hover { color: var(--gold); }
   .contact-icon {
     width: 36px; height: 36px;
-    border: 1px solid rgba(201,169,110,0.2);
+    border: 1px solid rgba(181,123,238,0.2);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -728,11 +733,7 @@
     flex-shrink: 0;
     color: var(--gold);
   }
-  .social-links {
-    display: flex;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
+  .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
   .social-link {
     width: 42px; height: 42px;
     border: 1px solid rgba(255,255,255,0.1);
@@ -749,56 +750,20 @@
     color: var(--gold);
     transform: translateY(-2px);
   }
-  .contact-form {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(201,169,110,0.15);
+  .contact-map {
     border-radius: 12px;
-    padding: 2.5rem;
+    overflow: hidden;
+    min-height: 420px;
   }
-  .form-group { margin-bottom: 1.2rem; }
-  .form-label {
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+    border-radius: 12px;
+    filter: grayscale(20%) contrast(1.05);
     display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(250,248,246,0.4);
-    margin-bottom: 0.5rem;
   }
-  .form-input, .form-select, .form-textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    color: var(--white);
-    padding: 0.8rem 1rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem;
-    border-radius: 4px;
-    transition: border-color 0.3s;
-    outline: none;
-    appearance: none;
-  }
-  .form-input:focus, .form-select:focus, .form-textarea:focus {
-    border-color: rgba(201,169,110,0.4);
-  }
-  .form-textarea { resize: vertical; min-height: 100px; }
-  .form-select option { background: var(--ink); }
-  .btn-submit {
-    width: 100%;
-    background: linear-gradient(135deg, var(--gold), var(--blush));
-    color: #0a080f;
-    border: none;
-    padding: 1rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.3s;
-    margin-top: 0.5rem;
-  }
-  .btn-submit:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(181,123,238,0.3); }
 
   /* FOOTER */
   footer {
@@ -816,10 +781,7 @@
     font-size: 1.2rem;
     color: var(--gold);
   }
-  .footer-copy {
-    font-size: 0.75rem;
-    color: rgba(250,248,246,0.25);
-  }
+  .footer-copy { font-size: 0.75rem; color: rgba(250,248,246,0.25); }
   .footer-ig {
     display: flex;
     align-items: center;
@@ -837,10 +799,7 @@
     transform: translateY(30px);
     transition: opacity 0.7s ease, transform 0.7s ease;
   }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
   .reveal-left {
     opacity: 0;
     transform: translateX(-30px);
@@ -858,15 +817,15 @@
   .stagger.visible > *:nth-child(3) { transition-delay: 0.19s; }
   .stagger.visible > *:nth-child(4) { transition-delay: 0.26s; }
   .stagger.visible > *:nth-child(5) { transition-delay: 0.33s; }
+  .stagger.visible > *:nth-child(6) { transition-delay: 0.40s; }
 
-  /* PARALLAX BG TEXT */
   .bg-word {
     position: absolute;
     font-family: 'Playfair Display', serif;
     font-size: clamp(5rem, 12vw, 12rem);
     font-weight: 700;
     font-style: italic;
-    color: rgba(201,169,110,0.03);
+    color: rgba(181,123,238,0.03);
     white-space: nowrap;
     user-select: none;
     pointer-events: none;
@@ -878,11 +837,13 @@
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding: 7rem 6% 4rem; }
     .hero::after { display: none; }
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
     .ig-card-wrap { order: -1; }
     .ig-card { max-width: 100%; }
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
     .contact-section { grid-template-columns: 1fr; }
+    .contact-map { min-height: 300px; }
+    .contact-map iframe { min-height: 300px; }
     .gallery-grid {
       grid-template-columns: repeat(6, 1fr);
       grid-template-rows: repeat(5, 160px);
@@ -911,7 +872,7 @@
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo" style="text-decoration:none;">Elektrica Studio</a>
+  <a href="#" class="nav-logo">Elektrica Studio</a>
   <ul class="nav-links">
     <li><a href="#sobre">Estudio</a></li>
     <li><a href="#servicios">Servicios</a></li>
@@ -940,12 +901,13 @@
     </div>
   </div>
 
-  <!-- IG CARD -->
   <div class="ig-card-wrap">
     <div class="ig-card">
       <div class="ig-header">
         <div class="ig-avatar-ring">
-          <div class="ig-avatar-inner" id="avatarInner"><img src="assets/instagram/profile.jpg" alt="Elektrica Studio"></div>
+          <div class="ig-avatar-inner">
+            <img src="assets/instagram/profile.jpg" alt="Elektrica Studio">
+          </div>
         </div>
         <div class="ig-profile-info">
           <div class="ig-name">
@@ -985,9 +947,7 @@
         <a href="https://www.instagram.com/elektrica.handpoke/" target="_blank" class="ig-btn ig-btn-follow">Ver en Instagram</a>
       </div>
 
-      <!-- Mini grid: placeholders hasta que subas fotos -->
-      <div class="ig-minigrid" id="miniGrid">
-        <!-- Se reemplaza con fotos reales vía JS si existen -->
+      <div class="ig-minigrid">
         <div class="ig-minigrid-cell"><img src="assets/instagram/post-1.jpg" alt="trabajo 1" style="width:100%;height:100%;object-fit:cover;"></div>
         <div class="ig-minigrid-cell"><img src="assets/instagram/post-2.jpg" alt="trabajo 2" style="width:100%;height:100%;object-fit:cover;"></div>
         <div class="ig-minigrid-cell"><img src="assets/instagram/post-3.webp" alt="trabajo 3" style="width:100%;height:100%;object-fit:cover;"></div>
@@ -1001,7 +961,7 @@
 
 <!-- SOBRE -->
 <section class="section" id="sobre">
-  <div class="bg-word" style="right:-5%; top: 10%; opacity:0.03;">arte</div>
+  <div class="bg-word" style="right:-5%; top:10%;">arte</div>
   <div class="about-grid">
     <div class="about-text reveal-left">
       <div class="section-label">El estudio</div>
@@ -1020,19 +980,19 @@
     <div class="about-visual stagger">
       <div class="about-photo">
         <div class="photo-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(181,123,238,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>foto del estudio</span>
         </div>
       </div>
       <div class="about-photo">
         <div class="photo-placeholder">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(181,123,238,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>detalle tattoo</span>
         </div>
       </div>
       <div class="about-photo">
         <div class="photo-placeholder">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(181,123,238,0.3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>microblading</span>
         </div>
       </div>
@@ -1086,7 +1046,7 @@
 
 <!-- GALERÍA -->
 <section class="section" id="galeria">
-  <div class="bg-word" style="left: -3%; bottom: 10%;">galería</div>
+  <div class="bg-word" style="left:-3%; bottom:10%;">galería</div>
   <div class="gallery-intro reveal">
     <div class="section-label">Portfolio</div>
     <h2 class="section-title">Trabajos<br><em>reales</em></h2>
@@ -1095,46 +1055,44 @@
 
   <div class="gallery-grid stagger">
     <div class="g-item g-item-1">
-      <img src="assets/instagram/post-1.jpg" alt="trabajo 1" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
-      <div class="g-overlay"><span class="g-label">Lettering</span></div>
+      <img src="assets/instagram/post-1.jpg" alt="Handpoke - corazón de espinas" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <div class="g-overlay"><span class="g-label">Handpoke</span></div>
     </div>
     <div class="g-item g-item-2">
-      <img src="assets/instagram/post-2.jpg" alt="trabajo 2" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <img src="assets/instagram/post-2.jpg" alt="Tattoo en dedos" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
       <div class="g-overlay"><span class="g-label">Tattoo en dedos</span></div>
     </div>
     <div class="g-item g-item-3">
-      <img src="assets/instagram/post-3.webp" alt="trabajo 3" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <img src="assets/instagram/post-3.webp" alt="Corazón botánico" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
       <div class="g-overlay"><span class="g-label">Corazón botánico</span></div>
     </div>
     <div class="g-item g-item-4">
-      <img src="assets/instagram/post-4.jpg" alt="trabajo 4" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
-      <div class="g-overlay"><span class="g-label">Lettering cuello</span></div>
+      <img src="assets/instagram/post-4.jpg" alt="Lettering - Lucía" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <div class="g-overlay"><span class="g-label">Lettering</span></div>
     </div>
     <div class="g-item g-item-5">
-      <img src="assets/instagram/post-5.webp" alt="trabajo 5" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <img src="assets/instagram/post-5.webp" alt="Handpoke corazón" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
       <div class="g-overlay"><span class="g-label">Handpoke</span></div>
     </div>
     <div class="g-item g-item-6">
-      <img src="assets/instagram/post-6.jpg" alt="trabajo 6" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
-      <div class="g-overlay"><span class="g-label">Handpoke</span></div>
+      <img src="assets/instagram/post-6.jpg" alt="Lettering cuello - Scaramanzia" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <div class="g-overlay"><span class="g-label">Lettering cuello</span></div>
     </div>
     <div class="g-item g-item-7">
-      <img src="assets/instagram/post-7.jpg" alt="trabajo 7" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <img src="assets/instagram/post-7.jpg" alt="Tattoo color azul" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
       <div class="g-overlay"><span class="g-label">Color azul</span></div>
     </div>
     <div class="g-item g-item-8">
       <div class="gallery-placeholder">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(201,169,110,0.2)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <span>trabajo 8</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(181,123,238,0.2)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>próximamente</span>
       </div>
-      <div class="g-overlay"><span class="g-label">Labios</span></div>
+      <div class="g-overlay"><span class="g-label">Microblading</span></div>
     </div>
   </div>
 
-  
-
   <div style="text-align:center; margin-top: 2.5rem;">
-    <a href="https://www.instagram.com/elektrica.handpoke/" target="_blank" class="btn-secondary" style="display:inline-block;">
+    <a href="https://www.instagram.com/elektrica.handpoke/" target="_blank" class="btn-secondary">
       Ver más en Instagram →
     </a>
   </div>
@@ -1148,7 +1106,7 @@
       <div class="stat-label">Seguidores en Instagram</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num" style="font-size:2rem; font-style:normal; color: var(--gold-light)">100%</div>
+      <div class="stat-num" style="font-size:2rem; font-style:normal; color:var(--gold-light)">100%</div>
       <div class="stat-label">Diseños personalizados</div>
     </div>
     <div class="stat-item">
@@ -1156,7 +1114,7 @@
       <div class="stat-label">Ayacucho 246, local 5</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num" style="font-size:1.8rem; font-style:normal; color: var(--gold-light)">✦</div>
+      <div class="stat-num" style="font-size:1.8rem; font-style:normal; color:var(--gold-light)">✦</div>
       <div class="stat-label">Solo con turno previo</div>
     </div>
   </div>
@@ -1165,6 +1123,7 @@
 <!-- CONTACTO -->
 <section class="section" id="contacto">
   <div class="contact-section">
+
     <div class="contact-info reveal-left">
       <div class="section-label">Reservas</div>
       <h2>Hablemos de<br>tu <em>próximo diseño</em></h2>
@@ -1205,18 +1164,6 @@
       </div>
     </div>
 
-    <div style="grid-column: 1 / -1; margin-bottom: 2rem;">
-  <iframe 
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.511497080032!2d-65.78682062548398!3d-28.464138759804694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942429253e876d85%3A0x236b56b6ab495a2!2sElektrica%20Studio!5e0!3m2!1ses!2sar!4v1778203054432!5m2!1ses!2sar"
-    width="100%" 
-    height="320" 
-    style="border:0; border-radius:12px; filter: grayscale(20%) contrast(1.05); display:block;" 
-    allowfullscreen="" 
-    loading="lazy" 
-    referrerpolicy="no-referrer-when-downgrade">
-  </iframe>
-</div>
-
     <div class="contact-form reveal">
       <div class="section-label" style="margin-bottom:1.5rem;">Consultá tu turno</div>
       <div class="form-group">
@@ -1246,6 +1193,16 @@
         Al hacer clic te redirigimos a WhatsApp con tu consulta
       </p>
     </div>
+
+    <div class="contact-map-full">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.511497080032!2d-65.78682062548398!3d-28.464138759804694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942429253e876d85%3A0x236b56b6ab495a2!2sElektrica%20Studio!5e0!3m2!1ses!2sar!4v1778203054432!5m2!1ses!2sar"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
   </div>
 </section>
 
@@ -1260,18 +1217,15 @@
 </footer>
 
 <script>
-  // Nav scroll
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 60);
   });
 
-  // Intersection Observer
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        // Counter animation
         const counters = entry.target.querySelectorAll('.counter');
         counters.forEach(counter => {
           const target = parseInt(counter.closest('[data-target]').dataset.target);
@@ -1289,7 +1243,6 @@
 
   document.querySelectorAll('.reveal, .reveal-left, .stagger').forEach(el => observer.observe(el));
 
-  // Parallax on bg-word elements
   window.addEventListener('scroll', () => {
     document.querySelectorAll('.bg-word').forEach(el => {
       const rect = el.parentElement.getBoundingClientRect();
@@ -1297,8 +1250,6 @@
       el.style.transform = `translateY(${offset}px)`;
     });
   });
-
-  // Images loaded statically via src attributes
 </script>
 </body>
 </html>
